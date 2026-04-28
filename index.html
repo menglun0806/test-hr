@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SME OKR 管理系统</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>中小型企业 OKR 管理系统（2026+）</h1>
+      <p>主管可设定同仁年度 OKR，同仁可在年中 / 年底自评与回报达标率。</p>
+    </header>
+
+    <main>
+      <section id="authCard" class="card">
+        <h2>登录</h2>
+        <div class="grid2">
+          <label>账号 <input id="username" placeholder="manager 或 employee" /></label>
+          <label>密码 <input id="password" type="password" placeholder="123456" /></label>
+        </div>
+        <button id="loginBtn">登录</button>
+        <p id="authHint" class="hint"></p>
+      </section>
+
+      <section id="app" class="hidden">
+        <div class="toolbar card">
+          <div>
+            <strong id="userTag"></strong>
+            <span id="roleTag" class="badge"></span>
+          </div>
+          <button id="logoutBtn" class="ghost">登出</button>
+        </div>
+
+        <section class="card">
+          <h2>筛选</h2>
+          <div class="grid3">
+            <label>年度
+              <select id="yearSelect"></select>
+            </label>
+            <label>部门
+              <select id="departmentSelect"></select>
+            </label>
+            <label>职能
+              <select id="functionSelect"></select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="copyPrevYearBtn">复制上一年度资料</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>同仁列表与年度达标率</h2>
+          <table id="employeeTable">
+            <thead>
+              <tr>
+                <th>姓名</th>
+                <th>部门</th>
+                <th>职能</th>
+                <th>岗位</th>
+                <th>OKR 数量</th>
+                <th>年中达标率</th>
+                <th>年底达标率</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2 id="editorTitle">OKR 编辑</h2>
+          <div id="editorEmpty" class="hint">请先从列表选择同仁。</div>
+          <div id="editor" class="hidden">
+            <div class="actions">
+              <button id="addObjectiveBtn">新增 Objective（最多 5 项）</button>
+              <button id="saveBtn">保存</button>
+            </div>
+            <div id="objectives"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>年度统计（当前筛选）</h2>
+          <div class="grid2">
+            <div class="stat"><span>年中整体达标率</span><strong id="midStat">-</strong></div>
+            <div class="stat"><span>年底整体达标率</span><strong id="endStat">-</strong></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
